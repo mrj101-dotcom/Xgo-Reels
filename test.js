@@ -3,7 +3,7 @@ const dir=__dirname,html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 let pass=0;function t(n,f){try{f();pass++;console.log('ok -',n)}catch(e){console.error('FAIL -',n,e.message);process.exitCode=1}}
 t('exactly 9 files',()=>assert.deepStrictEqual(fs.readdirSync(dir).sort(),['BRANCH-PROTECTION.md','CODEOWNERS','CODE_OF_CONDUCT.md','CONTRIBUTING.md','LICENSE','README.md','icon.webp','index.html','test.js']));
 t('title/version/price/author',()=>{for(const s of ['Xgo Reels v1000.0','US$19','By Joel Garland','All Rights Reserved'])assert(html.includes(s),s)});
-t('style spec',()=>{for(const s of ['15.5px','font-size:15px','prefers-reduced-motion','class="rail"','watermark','How it works — picture guide'])assert(html.includes(s),s)});
+t('style spec',()=>{for(const s of ['15.5px','font-size:15px','prefers-reduced-motion','class="bottomNav"','watermark','How it works — picture guide'])assert(html.includes(s),s)});
 t('embedded icon byte-match',()=>{const icon=fs.readFileSync(path.join(dir,'icon.webp'));const uri='data:image/webp;base64,'+icon.toString('base64');assert(html.split(uri).length-1>=3)});
 const script=html.match(/<script>([\s\S]*)<\/script>/)[1];
 const pure=script.split('if(typeof document')[0];
@@ -27,7 +27,7 @@ t('camera errors',()=>{assert(cameraErrorMessage('NotAllowedError').includes('Al
 t('validate upload',()=>{assert(validateUpload('a.mp4','video/mp4',1000).ok);assert(!validateUpload('a.txt','text/plain',10).ok);assert(!validateUpload('a.mp4','video/mp4',999e6).ok)});
 t('initials',()=>assert.strictEqual(initials('Coast Cuts'),'CC'));
 t('separate clear pages',()=>{for(const p of ['page-feed','page-community','page-create','page-inbox','page-profile','page-help'])assert(html.includes('id="'+p+'"'),p)});
-t('icons scroll wheel all rows + separate pages',()=>{for(const s of ["addWheelScroll(document.querySelector('.rail'),$('railBtns'),'y')","addWheelScroll($('topTabs'),$('topTabs'),'x')","addWheelScroll($('bottomNav'),$('bottomNav'),'x')","addWheelScroll($('highlights'),$('highlights'),'x')","addWheelScroll(document.querySelector('.profTabs'),document.querySelector('.profTabs'),'x')",'railUp','railDown','aria-current','scrollIntoView'])assert(html.includes(s),s)});
+t('no left rail, needed icons in bottom nav',()=>{assert(!html.includes('class="rail"'));assert(!html.includes('railBtns'));for(const s of ['id="bottomNav"','createBtn','aria-current','.bottomNav{position:fixed;left:0;right:0'])assert(html.includes(s),s);for(const pg of ['feed','community','create','inbox','profile','help'])assert(html.includes("'"+pg+"'"),pg)});
 t('vertical snap feed + right actions',()=>{for(const s of ['scroll-snap-type:y mandatory','data-act="like"','data-act="comment"','data-act="save"','data-act="share"','dblclick','heartBurst'])assert(html.includes(s),s)});
 t('camera/upload/record local',()=>{for(const s of ['getUserMedia','MediaRecorder','accept="video/*,image/*"','never broadcast','on this device only'])assert(html.includes(s),s)});
 t('honest limits, no affiliation',()=>{for(const s of ['fictional / simulated','AI-generated illustrations','not photographs','Not affiliated with TikTok'])assert(html.includes(s),s)});
@@ -37,7 +37,7 @@ t('profile counts real device + demo stats',()=>{const c=profileCounts(['a','b']
 t('synthesized sound tracks per scene',()=>{assert.strictEqual(SOUND_TRACKS.length,6);assert.strictEqual(new Set(SOUND_TRACKS.map(x=>x.name)).size,6);SOUND_TRACKS.forEach(x=>{assert(x.notes.length===8&&x.bass.length===4);assert(x.tempo>=280&&x.tempo<=600);x.notes.concat(x.bass).forEach(f=>assert(f===0||(f>70&&f<1200)))});assert.strictEqual(soundTrackFor(0),SOUND_TRACKS[0]);assert.strictEqual(soundTrackFor(99),SOUND_TRACKS[5]);assert.strictEqual(soundTrackFor(-3),SOUND_TRACKS[0]);assert.strictEqual(clampVolume(150),100);assert.strictEqual(clampVolume(-5),0);assert.strictEqual(clampVolume('x'),70)});
 t('mute on/off + volume wired',()=>{for(const s of ['id="feedSoundBtn"','id="soundBtn"','id="volume"','aria-pressed','🔇 Sound off','🔊 Sound on','function setSound','function startMusic','function stopMusic','AudioContext','synthesized live in your browser','IntersectionObserver','v.muted=!on','visibilitychange'])assert(html.includes(s),s)});
 t('unique ids',()=>{const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.strictEqual(new Set(ids).size,ids.length,ids.join(','))});
-t('categorized icon scroll wheel groups',()=>{for(const s of ['class="railGroup"',"data-category=\"'+p[3]+'\"",'Watch','Connect','Create','You','Support'])assert(html.includes(s),s)});
+t('bottom nav categories',()=>{for(const s of ['Watch','Connect','Create','You','Support'])assert(html.includes(s),s)});
 
 t('PC phone PlayStation gamepad',()=>{for(const s of ['PC / phone / PlayStation browser + gamepad','@media(min-width:1024px)','@media(max-width:480px)','@media(pointer:coarse)','viewport-fit=cover','navigator.getGamepads','gamepadconnected','PlayStation','moveFocus','cyclePage','ArrowLeft','deviceBar',':focus-visible'])assert(html.includes(s),s)});
 console.log(pass+' passed');

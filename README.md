@@ -19,8 +19,9 @@ Works offline · Preview only until approved
   screenshot, counts update, double-tap heart burst, comments drawer
   (secret-pattern blocking), share copy/native sheet.
 - **Separate clear pages** — Home feed, Friends/Community, Create,
-  Inbox, Profile, Help. Left icon rail scrolls with swipe, ▲/▼ and
-  mouse wheel; top tabs scroll horizontally with wheel/swipe.
+  Inbox, Profile, Help — all in the bottom navigation bar
+  (Home · Friends · Create · Inbox · Profile · Help), no left rail;
+  top tabs scroll horizontally with wheel/swipe.
 - **Create** — local camera preview (`getUserMedia`, front/rear switch),
   record with MediaRecorder, or upload a video/photo; caption and post
   to your feed/profile **on this device only**.
@@ -34,10 +35,9 @@ Works offline · Preview only until approved
   the feed (and in Help). Music is **synthesized live in the browser**
   with WebAudio, a different demo loop per scene, changing as you
   scroll; uploaded videos use their own sound when unmuted. Starts
-  muted until tapped; choice and volume save on-device. All icon rows
-  (left rail, top tabs, bottom nav, highlights, profile tabs, sound
-  bar) scroll with mouse wheel/swipe, and every icon opens its own
-  separate page.
+  muted until tapped; choice and volume save on-device. Icon rows (top tabs, bottom nav, highlights, profile tabs, sound
+  bar) scroll with mouse wheel/swipe, and every bottom-nav icon opens
+  its own separate page.
 
 ## Honest limits
 
@@ -55,7 +55,7 @@ embedded in `index.html`.
 
 Ask-first / PR-only / moelzy merges. © 2026 Joel Garland / Xgo — All
 Rights Reserved.
-- **Categorized icon scroll wheel** — left rail icons are grouped under Watch, Connect, Create, You and Support headings; scroll with wheel/swipe/▲▼, every icon opens its own separate page.
+- **Bottom navigation** — Home, Friends, Create, Inbox, Profile and Help sit in the bottom bar (no left-hand rail), each opening its own separate page.
 
 
 ## PC, phone and PlayStation browser
