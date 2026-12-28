@@ -1,0 +1,63 @@
+# 🎬 Xgo Reels — v1000.0
+
+A vertical short-video feed **demo** like the big reels apps: For You /
+Following / Community / STEM / LIVE tabs, full-screen snap-scrolling
+reels, right-hand like / comment / save / share rail, creator captions
+and songs, double-tap to like, comments drawer, share sheet, Friends,
+Inbox, Profile, and a Create page with local camera / record / upload.
+
+**Suggested price: US$19** · By Joel Garland · Single-file `index.html` ·
+Works offline · Preview only until approved
+
+## What's inside
+
+- **For You / Following / Community / STEM / LIVE** — 12 fictional reels
+  with realistic generated scenes (beach haircut, skate sunset, flame
+  kitchen, koala, surf barrel, neon guitarist), slow zoom motion,
+  progress bar, search.
+- **Like / comment / save / share** — right icon rail like the
+  screenshot, counts update, double-tap heart burst, comments drawer
+  (secret-pattern blocking), share copy/native sheet.
+- **Separate clear pages** — Home feed, Friends/Community, Create,
+  Inbox, Profile, Help. Left icon rail scrolls with swipe, ▲/▼ and
+  mouse wheel; top tabs scroll horizontally with wheel/swipe.
+- **Create** — local camera preview (`getUserMedia`, front/rear switch),
+  record with MediaRecorder, or upload a video/photo; caption and post
+  to your feed/profile **on this device only**.
+- **Profile** — like the screenshot: @moelzy101 avatar, Following /
+  Followers / Likes stats (Followers/Likes labelled fictional demo;
+  Following/My reels/Liked/Saved are real on-device counts), editable
+  bio, Twitch link (twitch.tv/moelzy101, check channel), Edit/Share
+  profile, Highlights circles, and ▦ My reels / ❤️ Liked / 🔖 Saved
+  grid tabs — tap a tile to open it in the feed.
+- **Sound 🔊/🔇** — big Sound off/on mute button + volume slider above
+  the feed (and in Help). Music is **synthesized live in the browser**
+  with WebAudio, a different demo loop per scene, changing as you
+  scroll; uploaded videos use their own sound when unmuted. Starts
+  muted until tapped; choice and volume save on-device. All icon rows
+  (left rail, top tabs, bottom nav, highlights, profile tabs, sound
+  bar) scroll with mouse wheel/swipe, and every icon opens its own
+  separate page.
+
+## Honest limits
+
+All creators, reels, counts, comments and inbox items are
+fictional/simulated. Scenes are realistic **AI-generated illustrations —
+not photographs** or real videos. No real feed, accounts, followers,
+gifts or payments; camera/upload/record never leave the device. A real
+platform needs servers, accounts, moderation, copyright systems and
+legal terms. Not affiliated with TikTok. `icon.webp` (256×256) is
+embedded in `index.html`.
+
+## Test
+
+`node test.js`
+
+Ask-first / PR-only / moelzy merges. © 2026 Joel Garland / Xgo — All
+Rights Reserved.
+- **Categorized icon scroll wheel** — left rail icons are grouped under Watch, Connect, Create, You and Support headings; scroll with wheel/swipe/▲▼, every icon opens its own separate page.
+
+
+## PC, phone and PlayStation browser
+
+Xgo Reels is responsive for phone, PC and TV/PlayStation browsers. Use touch/mouse, keyboard arrows + Enter, or a controller where the browser exposes the Gamepad API: D-pad/left stick moves the gold focus, Cross/A selects, Circle/B goes back/closes, L1/R1 changes section, L2/R2 scrolls. Some PlayStation browsers send D-pad input as arrow keys instead of Gamepad API events; arrow-key navigation covers that. Camera still needs HTTPS and browser permission, and may not be available in a PlayStation browser.
